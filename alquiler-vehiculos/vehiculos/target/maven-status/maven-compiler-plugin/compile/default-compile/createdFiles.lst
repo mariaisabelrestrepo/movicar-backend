@@ -1,0 +1,12 @@
+co\com\movicar\vehiculos\model\Vehiculo.class
+co\com\movicar\vehiculos\controller\VehiculoController.class
+co\com\movicar\vehiculos\dto\VehiculoDTO$VehiculoDTOBuilder.class
+co\com\movicar\vehiculos\service\VehiculoService.class
+co\com\movicar\vehiculos\model\Vehiculo$VehiculoBuilder.class
+co\com\movicar\vehiculos\repository\VehiculoRepository.class
+co\com\movicar\vehiculos\model\Vehiculo$EstadoVehiculo.class
+co\com\movicar\vehiculos\VehiculosApplication.class
+co\com\movicar\vehiculos\exception\ResourceNotFoundException.class
+co\com\movicar\vehiculos\config\SwaggerConfig.class
+co\com\movicar\vehiculos\exception\GlobalExceptionHandler.class
+co\com\movicar\vehiculos\dto\VehiculoDTO.class

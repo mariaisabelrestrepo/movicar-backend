@@ -1,0 +1,6 @@
+projectKey=auditoria-vehiculos
+serverUrl=http://localhost:9000
+serverVersion=26.8.0.126808
+dashboardUrl=http://localhost:9000/dashboard?id=auditoria-vehiculos
+ceTaskId=be2e02c9-e1f3-4904-a7ef-c636b9052826
+ceTaskUrl=http://localhost:9000/api/ce/task?id=be2e02c9-e1f3-4904-a7ef-c636b9052826

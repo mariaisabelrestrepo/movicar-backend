@@ -1,0 +1,99 @@
+version: '3.8'
+
+services:
+
+  postgres:
+    image: postgres:16-alpine
+    container_name: postgres-db
+    environment:
+      POSTGRES_USER: prueba
+      POSTGRES_PASSWORD: 1234567
+      POSTGRES_DB: vehiculos_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U prueba -d vehiculos_db"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 20s
+    networks:
+      - alquiler-network
+
+  eureka-server:
+    build:
+      context: ./eureka-server
+      dockerfile: Dockerfile
+    container_name: eureka-server
+    ports:
+      - "9761:8761"
+    environment:
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m"
+    networks:
+      - alquiler-network
+    restart: on-failure
+
+  gateway-server:
+    build:
+      context: ./gateway-server
+      dockerfile: Dockerfile
+    container_name: gateway-server
+    ports:
+      - "9080:8080"
+    depends_on:
+      - eureka-server
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m"
+    networks:
+      - alquiler-network
+    restart: on-failure
+
+  vehiculos:
+    build:
+      context: ./vehiculos
+      dockerfile: Dockerfile
+    container_name: vehiculos
+    ports:
+      - "9081:8081"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      eureka-server:
+        condition: service_started
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/vehiculos_db
+      DB_USER: prueba
+      DB_PASS: 1234567
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m"
+    networks:
+      - alquiler-network
+    restart: on-failure
+
+  operaciones-service:
+    build:
+      context: ./operaciones
+      dockerfile: Dockerfile
+    container_name: operaciones
+    ports:
+      - "9082:8082"
+    depends_on:
+      - eureka-server
+      - vehiculos
+    environment:
+      EUREKA_CLIENT_SERVICEURL_DEFAULTZONE: http://eureka-server:8761/eureka/
+      JAVA_TOOL_OPTIONS: "-Xms128m -Xmx256m"
+    networks:
+      - alquiler-network
+    restart: on-failure
+
+
+volumes:
+  postgres_data:
+
+networks:
+  alquiler-network:
+    driver: bridge

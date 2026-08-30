@@ -1,0 +1,15 @@
+co\com\movicar\operaciones\OperacionesApplication.class
+co\com\movicar\operaciones\exception\ResourceNotFoundException.class
+co\com\movicar\operaciones\config\SwaggerConfig.class
+co\com\movicar\operaciones\service\AlquilerService.class
+co\com\movicar\operaciones\controller\AlquilerController.class
+co\com\movicar\operaciones\model\Alquiler$AlquilerBuilder.class
+co\com\movicar\operaciones\model\Alquiler.class
+co\com\movicar\operaciones\client\VehiculoClient.class
+co\com\movicar\operaciones\dto\VehiculoDTO.class
+co\com\movicar\operaciones\exception\VehiculoNoDisponibleException.class
+co\com\movicar\operaciones\exception\GlobalExceptionHandler.class
+co\com\movicar\operaciones\model\Alquiler$EstadoAlquiler.class
+co\com\movicar\operaciones\dto\AlquilerDTO$AlquilerDTOBuilder.class
+co\com\movicar\operaciones\dto\VehiculoDTO$VehiculoDTOBuilder.class
+co\com\movicar\operaciones\dto\AlquilerDTO.class
